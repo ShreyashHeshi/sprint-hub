@@ -1,0 +1,55 @@
+﻿@namespace Web.UI.Components.Layout
+@using Web.UI.Components.Common
+@using Web.UI.Routes
+
+<header class="pm-header">
+    <div class="header-container">
+        <!-- Left: Logo + Project Name -->
+        <div class="header-left">
+            <div class="logo-section">
+                <span class="logo-icon">📊</span>
+                <span class="project-name">ProjectManagement</span>
+            </div>
+        </div>
+
+        <!-- Middle: Options Dropdown -->
+        <div class="header-middle">
+            <select class="header-select" @onchange="OnOptionSelected">
+                <option value="">Select Option</option>
+                <option value="all-projects">All Projects</option>
+                <option value="my-projects">My Projects</option>
+                <option value="archived">Archived</option>
+                <option value="favorites">Favorites</option>
+            </select>
+        </div>
+
+        <!-- Right: Search Bar + User Menu -->
+        <div class="header-right">
+            <SearchBox @ref="SearchBox" OnSearch="HandleSearch" />
+            
+            <div class="user-menu">
+                @if (User is not null)
+                {
+                    <span class="user-name">@User.FirstName</span>
+                    <button class="btn-user-avatar" @onclick="ToggleUserDropdown" aria-label="User menu">
+                        <span class="avatar">@User.FirstName.FirstOrDefault()</span>
+                    </button>
+                    
+                    @if (_showUserDropdown)
+                    {
+                        <div class="user-dropdown">
+                            <a href="#" class="dropdown-item">Profile</a>
+                            <a href="#" class="dropdown-item">Settings</a>
+                            <hr class="dropdown-divider" />
+                            <button class="dropdown-item btn-logout" @onclick="Logout">Sign Out</button>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <a href="@PageRoutes.Login" class="btn btn-sm btn-outline-primary">Sign In</a>
+                }
+            </div>
+        </div>
+    </div>
+</header>

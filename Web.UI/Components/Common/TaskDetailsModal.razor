@@ -1,0 +1,81 @@
+﻿@namespace Web.UI.Components.Common
+@using Web.UI.Components.Pages
+@using Web.UI.Models
+
+@if (Task != null)
+{
+    <div class="task-modal-overlay" @onclick="OnOverlayClick" role="dialog" aria-labelledby="taskModalTitle" aria-modal="true">
+        <div class="task-modal-content" @onclick:stopPropagation="true">
+            <!-- Modal Header -->
+            <div class="task-modal-header">
+                <h2 id="taskModalTitle" class="task-modal-title">@Task.Title</h2>
+                <button class="task-modal-close" @onclick="OnClose" aria-label="Close modal">✕</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="task-modal-body">
+                <!-- Priority & Status -->
+                <div class="task-detail-row">
+                    <div class="task-detail-group">
+                        <label class="task-detail-label">Priority</label>
+                        <span class="task-detail-value priority-@Task.Priority">@Task.Priority</span>
+                    </div>
+                    <div class="task-detail-group">
+                        <label class="task-detail-label">Status</label>
+                        <span class="task-detail-value">@Task.Status</span>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                @if (!string.IsNullOrEmpty(Task.Description))
+                {
+                    <div class="task-detail-group">
+                        <label class="task-detail-label">Description</label>
+                        <p class="task-detail-value">@Task.Description</p>
+                    </div>
+                }
+
+                <!-- Progress -->
+                @if (Task.ProgressPercentage > 0)
+                {
+                    <div class="task-detail-group">
+                        <label class="task-detail-label">Progress</label>
+                        <div class="task-detail-progress">
+                            <div class="progress-bar-large">
+                                <div class="progress-fill-large" style="width: @Task.ProgressPercentage%"></div>
+                            </div>
+                            <span class="progress-text-large">@Task.ProgressPercentage%</span>
+                        </div>
+                    </div>
+                }
+
+                <!-- Assigned To & Due Date -->
+                <div class="task-detail-row">
+                    <div class="task-detail-group">
+                        <label class="task-detail-label">Assigned To</label>
+                        <span class="task-detail-value">@Task.AssignedTo</span>
+                    </div>
+                    @if (Task.DueDate.HasValue)
+                    {
+                        <div class="task-detail-group">
+                            <label class="task-detail-label">Due Date</label>
+                            <span class="task-detail-value">@Task.DueDate?.ToString("MMMM dd, yyyy")</span>
+                        </div>
+                    }
+                </div>
+
+                <!-- Task ID -->
+                <div class="task-detail-group">
+                    <label class="task-detail-label">Task ID</label>
+                    <span class="task-detail-value task-id">@Task.Id</span>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="task-modal-footer">
+                <button class="btn btn-secondary" @onclick="OnClose">Close</button>
+                <button class="btn btn-primary">Edit Task</button>
+            </div>
+        </div>
+    </div>
+}

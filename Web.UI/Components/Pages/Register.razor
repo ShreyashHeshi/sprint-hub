@@ -1,0 +1,57 @@
+﻿@page "/register"
+@using Web.UI.Routes
+@using Web.UI.Components.Common
+@rendermode InteractiveServer
+
+<!-- alert components -->
+<AlertSuccess @ref="AlertSuccess" />
+<AlertError @ref="AlertError" />
+
+<!-- fullscreen loader bound to IsBusy -->
+<Loader IsLoading="@IsBusy" Fullscreen="true" Text="Creating account…" />
+
+<div class="login-page">
+    <div class="login-card">
+        <h2>Create account</h2>
+
+        <EditForm Model="Model" OnValidSubmit="OnValidSubmitAsync" OnInvalidSubmit="OnInvalidSubmit">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="form-group">
+                <label for="firstName">First name</label>
+                <InputText id="firstName" class="form-control" @bind-Value="Model.FirstName" />
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Last name</label>
+                <InputText id="lastName" class="form-control" @bind-Value="Model.LastName" />
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <InputText id="email" class="form-control" @bind-Value="Model.Email" />
+            </div>
+
+            <div class="form-group">
+                <label for="role">Role</label>
+                <InputSelect id="role" class="form-select" @bind-Value="Model.Role">
+                    @foreach (var r in Roles)
+                    {
+                        <option value="@r">@r</option>
+                    }
+                </InputSelect>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <InputText id="password" type="password" class="form-control" @bind-Value="Model.Password" />
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" type="submit" disabled="@IsBusy">Register</button>
+                <button class="btn btn-link" type="button" @onclick="() => Nav.NavigateTo(PageRoutes.Login)">Back to login</button>
+            </div>
+        </EditForm>
+    </div>
+</div>

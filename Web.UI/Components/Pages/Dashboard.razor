@@ -1,0 +1,174 @@
+﻿@page "/dashboard"
+@using Web.UI.Models
+@using Web.UI.Routes
+@using Web.UI.Components.Common
+@rendermode InteractiveServer
+
+<PageTitle>Dashboard</PageTitle>
+
+<div class="dashboard-container">
+    @if (User is null)
+    {
+        <div class="alert alert-info">
+            Not signed in. <a href="@PageRoutes.Login">Sign in</a> to access projects and boards.
+        </div>
+    }
+    else
+    {
+        <!-- Quick Stats Section -->
+        <div class="dashboard-content">
+            <section class="stats-section">
+                <div class="stat-tile">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-info">
+                        <h4>My Tasks</h4>
+                        <p class="stat-number">@TaskStats?.TotalTasks ?? 0</p>
+                    </div>
+                </div>
+                <div class="stat-tile">
+                    <div class="stat-icon">🚀</div>
+                    <div class="stat-info">
+                        <h4>Active Projects</h4>
+                        <p class="stat-number">@TaskStats?.ActiveProjects ?? 0</p>
+                    </div>
+                </div>
+                <div class="stat-tile">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h4>Team Members</h4>
+                        <p class="stat-number">@TaskStats?.TeamMembers ?? 0</p>
+                    </div>
+                </div>
+                <div class="stat-tile">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h4>Completed</h4>
+                        <p class="stat-number">@TaskStats?.CompletedTasks ?? 0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kanban Board Section -->
+            <section class="kanban-section">
+                <div class="section-header">
+                    <h2>Task Board</h2>
+                    <div class="filter-options">
+                        <select class="form-select-sm">
+                            <option>All Projects</option>
+                            <option>Current Sprint</option>
+                            <option>My Tasks</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="board-wrapper">
+                    <div class="board-columns">
+                        <!-- To Do Column -->
+                        <div class="board-column">
+                            <div class="column-header">
+                                <h3>To Do</h3>
+                                <span class="column-count">@(Tasks?.Where(t => t.Status == "todo").Count() ?? 0)</span>
+                            </div>
+                            <div class="column-content">
+                                @if (Tasks != null && Tasks.Any(t => t.Status == "todo"))
+                                {
+                                    @foreach (var task in Tasks.Where(t => t.Status == "todo"))
+                                    {
+                                        <TaskTile Task="@task" OnTaskClick="OnTaskClicked" />
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="empty-state">
+                                        <p>No tasks yet</p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- In Progress Column -->
+                        <div class="board-column">
+                            <div class="column-header">
+                                <h3>In Progress</h3>
+                                <span class="column-count">@(Tasks?.Where(t => t.Status == "in-progress").Count() ?? 0)</span>
+                            </div>
+                            <div class="column-content">
+                                @if (Tasks != null && Tasks.Any(t => t.Status == "in-progress"))
+                                {
+                                    @foreach (var task in Tasks.Where(t => t.Status == "in-progress"))
+                                    {
+                                        <TaskTile Task="@task" OnTaskClick="OnTaskClicked" />
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="empty-state">
+                                        <p>No tasks in progress</p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Review Column -->
+                        <div class="board-column">
+                            <div class="column-header">
+                                <h3>Review</h3>
+                                <span class="column-count">@(Tasks?.Where(t => t.Status == "review").Count() ?? 0)</span>
+                            </div>
+                            <div class="column-content">
+                                @if (Tasks != null && Tasks.Any(t => t.Status == "review"))
+                                {
+                                    @foreach (var task in Tasks.Where(t => t.Status == "review"))
+                                    {
+                                        <TaskTile Task="@task" OnTaskClick="OnTaskClicked" />
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="empty-state">
+                                        <p>No tasks in review</p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Done Column -->
+                        <div class="board-column">
+                            <div class="column-header">
+                                <h3>Done</h3>
+                                <span class="column-count">@(Tasks?.Where(t => t.Status == "done").Count() ?? 0)</span>
+                            </div>
+                            <div class="column-content">
+                                @if (Tasks != null && Tasks.Any(t => t.Status == "done"))
+                                {
+                                    @foreach (var task in Tasks.Where(t => t.Status == "done"))
+                                    {
+                                        <TaskTile Task="@task" OnTaskClick="OnTaskClicked" />
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="empty-state">
+                                        <p>No completed tasks</p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    }
+</div>
+
+@code {
+    // Existing code stays the same...
+    // Just add this method:
+
+    protected async Task OnTaskClicked(TaskItem task)
+    {
+        Logger.LogInformation("Task clicked: {TaskId} - {Title}", task.Id, task.Title);
+        // Handle task click event if needed (analytics, tracking, etc.)
+        await Task.CompletedTask;
+    }
+}

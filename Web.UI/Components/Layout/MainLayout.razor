@@ -1,0 +1,64 @@
+﻿@inherits LayoutComponentBase
+@inject Web.UI.Services.IAuthService AuthService
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<div class="page">
+    <main class="main-area">
+        <Header User="@User" />
+
+        <article class="content px-4">
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">🗙</a>
+</div>
+
+@code {
+    private Web.UI.Models.UserSession? User;
+    private bool _renderedOnce;
+
+    protected override void OnInitialized()
+    {
+        Nav.LocationChanged += OnLocationChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _renderedOnce = true;
+            await CheckUserAsync();
+            StateHasChanged();
+        }
+    }
+
+    private async void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        await CheckUserAsync();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task CheckUserAsync()
+    {
+        try
+        {
+            var session = await AuthService.GetCurrentUserAsync();
+            User = session;
+        }
+        catch
+        {
+            User = null;
+        }
+    }
+
+    public void Dispose()
+    {
+        Nav.LocationChanged -= OnLocationChanged;
+    }
+}

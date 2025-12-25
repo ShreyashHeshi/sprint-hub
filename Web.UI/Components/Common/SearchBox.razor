@@ -1,0 +1,14 @@
+﻿@namespace Web.UI.Components.Common
+
+<div class="search-box">
+    <input 
+        type="text" 
+        class="search-input" 
+        placeholder="Search tasks, projects..." 
+        @bind="SearchQuery"
+        @onkeyup="OnSearchKeyUp"
+        aria-label="Search" />
+    <button class="search-btn" @onclick="PerformSearch" aria-label="Search button">
+        🔍
+    </button>
+</div>

@@ -1,0 +1,70 @@
+﻿@namespace Web.UI.Components.Common
+@using Web.UI.Components.Pages
+@using Web.UI.Models
+
+<div class="task-tile" @onclick="OnTileClick" role="button" tabindex="0" @onkeydown="OnKeyDown" aria-label="Task: @Task.Title">
+    <div class="task-tile-header">
+        <h4 class="task-tile-title">@Task.Title</h4>
+        <span class="task-tile-priority priority-@Task.Priority">@Task.Priority</span>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Task.Description))
+    {
+        <p class="task-tile-description">@Task.Description</p>
+    }
+
+    @if (Task.ProgressPercentage > 0)
+    {
+        <div class="task-tile-progress">
+            <div class="progress-bar-small">
+                <div class="progress-fill-small" style="width: @Task.ProgressPercentage%"></div>
+            </div>
+            <span class="progress-text-small">@Task.ProgressPercentage%</span>
+        </div>
+    }
+
+    <div class="task-tile-footer">
+        <span class="task-tile-assignee">👤 @Task.AssignedTo</span>
+        @if (Task.DueDate.HasValue)
+        {
+            <span class="task-tile-date" title="@Task.DueDate?.ToString("MMMM dd, yyyy")">
+                📅 @Task.DueDate?.ToString("MMM dd")
+            </span>
+        }
+    </div>
+</div>
+
+@if (ShowDetailsModal)
+{
+    <TaskDetailsModal Task="@Task" @ref="DetailsModal" OnClose="CloseDetailsModal" />
+}
+
+@code {
+    [Parameter]
+    public TaskItem Task { get; set; } = null!;
+
+    [Parameter]
+    public EventCallback<TaskItem> OnTaskClick { get; set; }
+
+    protected TaskDetailsModal? DetailsModal;
+    protected bool ShowDetailsModal;
+
+    protected async Task OnTileClick()
+    {
+        ShowDetailsModal = true;
+        await OnTaskClick.InvokeAsync(Task);
+    }
+
+    protected async Task OnKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" || e.Key == " ")
+        {
+            await OnTileClick();
+        }
+    }
+
+    protected void CloseDetailsModal()
+    {
+        ShowDetailsModal = false;
+    }
+}

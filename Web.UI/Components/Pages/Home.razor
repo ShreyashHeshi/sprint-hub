@@ -1,0 +1,101 @@
+﻿@page "/"
+@using Web.UI.Routes
+@rendermode InteractiveServer
+
+<PageTitle>Project Management</PageTitle>
+
+<div class="home-container">
+    <!-- Login Section -->
+    <div class="home-content">
+        <div class="login-section">
+            <div class="login-wrapper">
+                <div class="login-card">
+                    <h2>Welcome Back</h2>
+                    <p class="login-subtitle">Sign in to your account</p>
+
+                    <EditForm Model="LoginModel" OnValidSubmit="OnLoginSubmitAsync">
+                        <DataAnnotationsValidator />
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <InputText id="email" class="form-control" @bind-Value="LoginModel.Email" placeholder="Enter your email" />
+                            <ValidationMessage For="@(() => LoginModel.Email)" class="text-danger" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <InputText id="password" type="password" class="form-control" @bind-Value="LoginModel.Password" placeholder="Enter your password" />
+                            <ValidationMessage For="@(() => LoginModel.Password)" class="text-danger" />
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(ErrorMessage))
+                        {
+                            <div class="alert alert-danger">
+                                <strong>Error:</strong> @ErrorMessage
+                            </div>
+                        }
+
+                        <button class="btn btn-primary btn-block" type="submit" disabled="@IsBusy">
+                            @if (IsBusy)
+                            {
+                                <span>Signing in...</span>
+                            }
+                            else
+                            {
+                                <span>Sign In</span>
+                            }
+                        </button>
+                    </EditForm>
+
+                    <!-- Footer Links -->
+                    <div class="login-footer">
+                        <div class="footer-links">
+                            <a href="@PageRoutes.ForgotPassword" class="link-muted">Forgot password?</a>
+                            <span class="divider">•</span>
+                            <a href="@PageRoutes.Register" class="link-primary">New user? Register</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Section -->
+                <div class="features-section">
+                    <h3>Why Choose ProjectManagement?</h3>
+                    <ul class="features-list">
+                        <li>
+                            <span class="feature-icon">📊</span>
+                            <div>
+                                <strong>Real-time Tracking</strong>
+                                <p>Monitor project progress in real-time</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="feature-icon">👥</span>
+                            <div>
+                                <strong>Team Collaboration</strong>
+                                <p>Work seamlessly with your team members</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="feature-icon">⚙️</span>
+                            <div>
+                                <strong>Flexible Workflows</strong>
+                                <p>Customize workflows to match your process</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="feature-icon">📈</span>
+                            <div>
+                                <strong>Analytics & Reports</strong>
+                                <p>Get insights with detailed analytics</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    // Logic lives in Home.razor.cs
+}
